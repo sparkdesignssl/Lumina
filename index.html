@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Premium Web Asset & CSS Glassmorphism Generator</title>
+    <meta name="description" content="Generate beautiful CSS Glassmorphism, custom SVG blobs, rich linear/radial gradients, and soft multi-layered shadows. Export to CSS, Tailwind CSS, or React.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Top Navbar -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <h1>Lumina</h1>
+                <span class="badge">PRO READY</span>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#" class="nav-link active" data-tool="glass">Glassmorphism</a>
+                <a href="#" class="nav-link" data-tool="blob">SVG Blobs</a>
+                <a href="#" class="nav-link" data-tool="gradient">Gradients</a>
+                <a href="#" class="nav-link" data-tool="shadow">Soft Shadows</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="community-count">
+                    <span class="dot"></span> 14,821 devs online
+                </div>
+                <button class="btn btn-primary" id="open-pricing-btn">
+                    <i data-lucide="zap"></i> Go Lumina Pro
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-workspace">
+            <!-- Left Side: Controls & Sidebar Ads -->
+            <section class="controls-panel">
+                <div class="panel-header">
+                    <h2 id="tool-title">Glassmorphism Generator</h2>
+                    <p id="tool-desc">Create gorgeous frosted-glass elements with standard CSS backdrop-filter properties.</p>
+                </div>
+
+                <!-- Tab Control Sections (Switched dynamically) -->
+                <div class="control-sections">
+                    <!-- 1. GLASSMORPHISM CONTROLS -->
+                    <div class="control-group" id="controls-glass">
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Opacity</span>
+                                <span class="value" id="val-glass-opacity">0.25</span>
+                            </div>
+                            <input type="range" id="glass-opacity" min="0" max="1" step="0.01" value="0.25">
+                        </div>
+                        
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Blur Radius</span>
+                                <span class="value" id="val-glass-blur">16px</span>
+                            </div>
+                            <input type="range" id="glass-blur" min="0" max="40" step="1" value="16">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Glass Tint Color</span>
+                            </div>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="glass-color" value="#ffffff">
+                                <span class="color-hex-label" id="glass-color-hex">#ffffff</span>
+                            </div>
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Border (Outline) Width</span>
+                                <span class="value" id="val-glass-border">1px</span>
+                            </div>
+                            <input type="range" id="glass-border" min="0" max="5" step="0.5" value="1">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Border Opacity</span>
+                                <span class="value" id="val-glass-border-opacity">0.15</span>
+                            </div>
+                            <input type="range" id="glass-border-opacity" min="0" max="1" step="0.01" value="0.15">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Shadow Spread</span>
+                                <span class="value" id="val-glass-shadow">20px</span>
+                            </div>
+                            <input type="range" id="glass-shadow" min="0" max="50" step="1" value="20">
+                        </div>
+                    </div>
+
+                    <!-- 2. SVG BLOB CONTROLS -->
+                    <div class="control-group hidden" id="controls-blob">
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Complexity (Edges)</span>
+                                <span class="value" id="val-blob-edges">5</span>
+                            </div>
+                            <input type="range" id="blob-edges" min="3" max="12" step="1" value="5">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Organic Spiciness</span>
+                                <span class="value" id="val-blob-spiciness">60%</span>
+                            </div>
+                            <input type="range" id="blob-spiciness" min="10" max="100" step="5" value="60">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Blob Fill Option</span>
+                            </div>
+                            <div class="toggle-group">
+                                <button class="toggle-btn active" id="blob-fill-gradient">Gradient</button>
+                                <button class="toggle-btn" id="blob-fill-solid">Solid</button>
+                            </div>
+                        </div>
+
+                        <div class="control-item" id="blob-color-pair">
+                            <div class="control-label">
+                                <span>Gradient Colors</span>
+                            </div>
+                            <div class="dual-picker">
+                                <input type="color" id="blob-color-start" value="#ff007f">
+                                <input type="color" id="blob-color-end" value="#7f00ff">
+                            </div>
+                        </div>
+
+                        <div class="control-item hidden" id="blob-solid-picker">
+                            <div class="control-label">
+                                <span>Solid Color</span>
+                            </div>
+                            <input type="color" id="blob-color-solid" value="#8b5cf6">
+                        </div>
+
+                        <button class="btn btn-secondary w-full" id="randomize-blob-btn">
+                            <i data-lucide="shuffle"></i> Generate Random Shape
+                        </button>
+                    </div>
+
+                    <!-- 3. CSS GRADIENT CONTROLS -->
+                    <div class="control-group hidden" id="controls-gradient">
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Gradient Type</span>
+                            </div>
+                            <div class="toggle-group">
+                                <button class="toggle-btn active" id="grad-linear">Linear</button>
+                                <button class="toggle-btn" id="grad-radial">Radial</button>
+                            </div>
+                        </div>
+
+                        <div class="control-item" id="grad-angle-wrapper">
+                            <div class="control-label">
+                                <span>Angle</span>
+                                <span class="value" id="val-grad-angle">135°</span>
+                            </div>
+                            <input type="range" id="grad-angle" min="0" max="360" step="5" value="135">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Color Stop A</span>
+                            </div>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="grad-color-a" value="#3b82f6">
+                                <span class="color-hex-label" id="grad-hex-a">#3b82f6</span>
+                            </div>
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Color Stop B</span>
+                            </div>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="grad-color-b" value="#8b5cf6">
+                                <span class="color-hex-label" id="grad-hex-b">#8b5cf6</span>
+                            </div>
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Color Stop C (Optional)</span>
+                            </div>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="grad-color-c" value="#ec4899">
+                                <span class="color-hex-label" id="grad-hex-c">#ec4899</span>
+                            </div>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="grad-use-c" checked> Include third stop
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 4. SOFT SHADOWS CONTROLS -->
+                    <div class="control-group hidden" id="controls-shadow">
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Shadow Opacity</span>
+                                <span class="value" id="val-shadow-opacity">0.2</span>
+                            </div>
+                            <input type="range" id="shadow-opacity" min="0.05" max="0.8" step="0.01" value="0.2">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Distance (Offset Y)</span>
+                                <span class="value" id="val-shadow-y">15px</span>
+                            </div>
+                            <input type="range" id="shadow-y" min="0" max="80" step="1" value="15">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Blur Radius</span>
+                                <span class="value" id="val-shadow-blur">30px</span>
+                            </div>
+                            <input type="range" id="shadow-blur" min="0" max="120" step="1" value="30">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Spread</span>
+                                <span class="value" id="val-shadow-spread">-5px</span>
+                            </div>
+                            <input type="range" id="shadow-spread" min="-30" max="30" step="1" value="-5">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Shadow Layer Count</span>
+                                <span class="value" id="val-shadow-layers">3 Layers</span>
+                            </div>
+                            <input type="range" id="shadow-layers" min="1" max="5" step="1" value="3">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>Shadow Color</span>
+                            </div>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="shadow-color" value="#0f172a">
+                                <span class="color-hex-label" id="shadow-color-hex">#0f172a</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sleek Passive Income Ad Spot (Simulated Affiliate/Sponsorship) -->
+                <div class="sponsor-card">
+                    <div class="sponsor-tag">SPONSORED</div>
+                    <div class="sponsor-body">
+                        <div class="sponsor-icon">
+                            <i data-lucide="server"></i>
+                        </div>
+                        <div class="sponsor-info">
+                            <h4>UltraHost Premium</h4>
+                            <p>Host your beautiful Lumina web creations for only $1.99/mo. 99.9% Uptime guaranteed.</p>
+                        </div>
+                    </div>
+                    <a href="https://example.com/affiliate" target="_blank" class="sponsor-link">Get 60% Off Now <i data-lucide="arrow-right"></i></a>
+                </div>
+            </section>
+
+            <!-- Right Side: Preview & Code Outputs -->
+            <section class="preview-panel">
+                <!-- Preview Frame -->
+                <div class="preview-container">
+                    <div class="canvas-header">
+                        <div class="window-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="canvas-title">Live Interactive Playground</span>
+                        <div class="canvas-actions">
+                            <button class="canvas-btn" id="change-bg-btn" title="Toggle background pattern">
+                                <i data-lucide="refresh-cw"></i> Background
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Visual Workspace containing the asset -->
+                    <div class="canvas-workspace bg-mesh-1" id="canvas-workspace">
+                        <!-- Floating animated particles to show behind glass -->
+                        <div class="ambient-circle pos-top-left animate-float"></div>
+                        <div class="ambient-circle pos-bottom-right animate-float-delayed"></div>
+                        
+                        <!-- The target element to which we apply styles -->
+                        <div class="preview-target" id="preview-target">
+                            <!-- SVG Blob goes in here if active -->
+                            <div id="blob-svg-container" class="hidden"></div>
+                            
+                            <!-- Inside text for Card display -->
+                            <div id="target-inner-content">
+                                <span class="target-badge">Component Preview</span>
+                                <h3>Lumina UI Element</h3>
+                                <p>Adjust sliders on the left to see live CSS updates immediately.</p>
+                                <button class="target-btn">Action Button</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Outputs -->
+                <div class="output-container">
+                    <div class="output-tabs">
+                        <button class="output-tab active" data-format="css">CSS Variables & styles</button>
+                        <button class="output-tab" data-format="tailwind">Tailwind CSS <span class="pro-tag">PRO</span></button>
+                        <button class="output-tab" data-format="react">React Component <span class="pro-tag">PRO</span></button>
+                    </div>
+
+                    <div class="code-editor-window">
+                        <pre><code id="code-output">/* Loading stylesheet definitions... */</code></pre>
+                        
+                        <!-- Lock Overlay for Premium Formats -->
+                        <div class="paywall-overlay hidden" id="pro-paywall">
+                            <div class="paywall-content">
+                                <i data-lucide="lock"></i>
+                                <h3>Unlock Premium Integrations</h3>
+                                <p>Gain access to production-ready Tailwind CSS classes and functional React components.</p>
+                                <button class="btn btn-accent btn-sm" id="paywall-unlock-btn">
+                                    <i data-lucide="sparkles"></i> Unlock for $9
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary btn-sm" id="copy-code-btn">
+                                <i data-lucide="copy" id="copy-icon"></i>
+                                <span id="copy-text">Copy Code</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pricing / Upgrade Modal -->
+        <div class="modal-backdrop hidden" id="pricing-modal">
+            <div class="modal-card">
+                <button class="modal-close" id="close-pricing-modal"><i data-lucide="x"></i></button>
+                <div class="modal-body">
+                    <div class="modal-badge"><i data-lucide="sparkles"></i> LUMINA PREMIUM</div>
+                    <h2>Start Exporting Premium Code</h2>
+                    <p class="modal-subtitle">Join thousands of freelance designers and developers upgrading their workflow.</p>
+                    
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Lumina Pro</h3>
+                            <div class="price">
+                                <span class="currency">$</span>
+                                <span class="amount">9</span>
+                                <span class="period">/ lifetime access</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="features-list">
+                            <li><i data-lucide="check" class="check-icon"></i> Copy full Tailwind CSS styling classes</li>
+                            <li><i data-lucide="check" class="check-icon"></i> React / Next.js ready-to-copy code structures</li>
+                            <li><i data-lucide="check" class="check-icon"></i> SVG Path exports and direct file downloads</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Save unlimited custom presets in local storage</li>
+                            <li><i data-lucide="check" class="check-icon"></i> 100% Ad-Free interface</li>
+                        </ul>
+
+                        <button class="btn btn-accent w-full btn-lg" id="checkout-now-btn">
+                            Proceed to Stripe Secure Checkout <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="modal-footer">
+                        <p><i data-lucide="shield-check"></i> 30-day money-back guarantee. Safe & encrypted transaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stripe Mock Modal -->
+        <div class="modal-backdrop hidden" id="stripe-modal">
+            <div class="stripe-card">
+                <button class="modal-close" id="close-stripe-modal"><i data-lucide="x"></i></button>
+                <div class="stripe-header">
+                    <div class="stripe-brand">
+                        <span class="stripe-dot"></span> Stripe Checkout
+                    </div>
+                    <div class="stripe-product">
+                        <span class="prod-name">Lumina Pro Lifetime</span>
+                        <span class="prod-price">$9.00</span>
+                    </div>
+                </div>
+
+                <form class="stripe-form" id="stripe-checkout-form">
+                    <div class="form-group">
+                        <label for="stripe-email">Email Address</label>
+                        <input type="email" id="stripe-email" placeholder="you@domain.com" required value="developer@lumina.dev">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Card Information</label>
+                        <div class="card-input-wrapper">
+                            <div class="card-number-row">
+                                <i data-lucide="credit-card" class="card-icon"></i>
+                                <input type="text" id="stripe-card-num" placeholder="4242 4242 4242 4242" required value="4242 4242 4242 4242">
+                            </div>
+                            <div class="card-detail-row">
+                                <input type="text" id="stripe-card-date" placeholder="MM / YY" required value="12 / 29">
+                                <input type="text" id="stripe-card-cvc" placeholder="CVC" required value="424">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stripe-name">Name on Card</label>
+                        <input type="text" id="stripe-name" placeholder="John Doe" required value="Alex Developer">
+                    </div>
+
+                    <button type="submit" class="stripe-pay-btn" id="stripe-pay-btn">
+                        <span id="stripe-btn-text">Pay $9.00</span>
+                        <div class="spinner hidden" id="stripe-spinner"></div>
+                    </button>
+                    
+                    <div class="stripe-footer">
+                        <p><i data-lucide="lock"></i> Powered by Stripe | <a href="#">Terms</a> <a href="#">Privacy</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Success Toast Notification -->
+        <div class="toast hidden" id="toast-notif">
+            <i data-lucide="circle-check" class="toast-icon"></i>
+            <span class="toast-msg">Success! Code copied to clipboard.</span>
+        </div>
+    </div>
+
+    <!-- Script Injection -->
+    <script src="app.js"></script>
+</body>
+</html>
